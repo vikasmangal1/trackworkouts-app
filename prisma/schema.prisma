@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model UserProfile {
+  id        String   @id @default(cuid())
+  name      String
+  age       Int?
+  weightKg  Float?
+  heightCm  Float?
+  goal      String   @default("general_fitness")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Exercise {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  category    String
+  equipment   String       @default("barbell")
+  isCustom    Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  workoutSets WorkoutSet[]
+}
+
+model WorkoutSession {
+  id          String       @id @default(cuid())
+  date        DateTime
+  name        String?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  sets        WorkoutSet[]
+
+  @@index([date])
+}
+
+model WorkoutSet {
+  id          String         @id @default(cuid())
+  sessionId   String
+  exerciseId  String
+  setNumber   Int
+  reps        Int?
+  weightKg    Float?
+  durationSec Int?
+  notes       String?
+  rpe         Int?
+  createdAt   DateTime       @default(now())
+
+  session  WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exercise Exercise       @relation(fields: [exerciseId], references: [id])
+
+  @@index([sessionId])
+  @@index([exerciseId])
+}

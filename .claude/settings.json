@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(DATABASE_URL=\"file:./dev.db\" npx prisma migrate dev --name init)",
+      "Bash(npm install -D tsx)",
+      "Bash(npx prisma db seed)",
+      "Bash(npm run build)",
+      "Bash(ls -la /Users/dv/Documents/trackworkouts-app/*.db)",
+      "Bash(DATABASE_URL=\"file:./prisma/dev.db\" node -e \":*)",
+      "Bash(DATABASE_URL=\"file:./prisma/dev.db\" npx tsx -e \":*)",
+      "Bash(sqlite3 /Users/dv/Documents/trackworkouts-app/prisma/dev.db \".tables\")",
+      "Bash(sqlite3 /Users/dv/Documents/trackworkouts-app/prisma/dev.db \"SELECT COUNT\\(*\\) FROM Exercise;\")",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(npx prisma migrate dev --name multi-session)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(grep -v \"ExperimentalWarning\\\\|require\\(\\)\\\\|node_modules\\\\|Use \\\\`node\")",
+      "Bash(sqlite3 /Users/dv/Documents/trackworkouts-app/prisma/dev.db \".schema WorkoutSession\")",
+      "Bash(sqlite3 /Users/dv/Documents/trackworkouts-app/prisma/dev.db \"SELECT migration_name FROM _prisma_migrations ORDER BY finished_at;\")",
+      "Bash(sqlite3 /Users/dv/Documents/trackworkouts-app/prisma/dev.db \":*)",
+      "Bash(npx prisma generate)",
+      "Bash(npm install @prisma/adapter-libsql@^6.19.2)",
+      "Bash(grep -v \"Use \\\\`node\")",
+      "Bash(node -e \"const p = require\\(''./package.json''\\); p.scripts.build = ''prisma generate && next build''; require\\(''fs''\\).writeFileSync\\(''./package.json'', JSON.stringify\\(p, null, 2\\) + ''\\\\n''\\)\")",
+      "Bash(DATABASE_URL=\"libsql://trackworkouts-vikasmangal.aws-eu-west-1.turso.io\" DATABASE_AUTH_TOKEN=\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzI2MTE3OTIsImlkIjoiMDE5Y2I3ZTUtMWYwMS03MDVmLWJjNjgtZjg2Y2U0ZjM5ZjZiIiwicmlkIjoiMTA1MzE4ZjgtMWE3NS00MWJkLWE0YmMtMDJlOTU0N2Q1YzQzIn0.4kaVYiwMVFofWQ0Ts342gN5yyLnGUdUC72_ka5MlCeDjHdkJGOe2Z9TSi7q2Eb8E1TKBRqWXQxt91GBM3wNFAg\" npx prisma db push)",
+      "Bash(npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script)",
+      "Bash(turso db shell trackworkouts-vikasmangal)",
+      "Bash(node -e \":*)"
+    ]
+  }
+}
