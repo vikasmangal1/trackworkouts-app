@@ -24,7 +24,8 @@
       "Bash(DATABASE_URL=\"libsql://trackworkouts-vikasmangal.aws-eu-west-1.turso.io\" DATABASE_AUTH_TOKEN=\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzI2MTE3OTIsImlkIjoiMDE5Y2I3ZTUtMWYwMS03MDVmLWJjNjgtZjg2Y2U0ZjM5ZjZiIiwicmlkIjoiMTA1MzE4ZjgtMWE3NS00MWJkLWE0YmMtMDJlOTU0N2Q1YzQzIn0.4kaVYiwMVFofWQ0Ts342gN5yyLnGUdUC72_ka5MlCeDjHdkJGOe2Z9TSi7q2Eb8E1TKBRqWXQxt91GBM3wNFAg\" npx prisma db push)",
       "Bash(npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script)",
       "Bash(turso db shell trackworkouts-vikasmangal)",
-      "Bash(node -e \":*)"
+      "Bash(node -e \":*)",
+      "Bash(gh auth status)"
     ]
   }
 }
